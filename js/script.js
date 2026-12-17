@@ -86,8 +86,8 @@ $(document).ready(function () {
     if (!val) {
       return setFieldError($group, "#phoneError", "Phone number is required.");
     }
-    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-      return setFieldError($group, "#phoneError", "Enter a valid phone number (10 to 15 digits).");
+    if (digitsOnly.length !== 10) {
+      return setFieldError($group, "#phoneError", "Enter a valid 10-digit phone number.");
     }
     return setFieldError($group, "#phoneError", "");
   }
@@ -113,6 +113,12 @@ $(document).ready(function () {
     }
     return setFieldError($box, "#declarationError", "");
   }
+
+  // Restrict phone input to digits only (max 10)
+  $("#phone").on("input", function () {
+    var digits = $(this).val().replace(/\D/g, "").slice(0, 10);
+    $(this).val(digits);
+  });
 
   // Live character counter for notes textarea
   $("#notes").on("input", function () {

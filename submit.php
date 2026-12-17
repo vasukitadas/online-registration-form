@@ -47,8 +47,8 @@ if ($gender === '')        $errors[] = 'Gender is required.';
 if ($email === '' || !filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'A valid email address is required.';
 }
-if ($phone === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) {
-    $errors[] = 'A valid phone number (at least 10 digits) is required.';
+if ($phone === '' || strlen(preg_replace('/\D/', '', $phone)) !== 10) {
+    $errors[] = 'A valid 10-digit phone number is required.';
 }
 if ($address === '')       $errors[] = 'Street address is required.';
 if ($city === '')          $errors[] = 'City is required.';
